@@ -33,8 +33,10 @@ class Controller:
             ft.Text(f" Numero di collegamenti: {self._model.G.number_of_edges()}"))
         # Number of nodes e Number of edges sono dentro networkx
 
-        self._view.dd_album.options = [ft.dropdown.Option(key=str(a.id), text=a.title) for a in self._model.G.nodes]
-        # Anche .nodes è di networkx
+        self._view.dd_album.options = []
+        for a in self._model.G.nodes:  # Anche .nodes è di networkx
+            self._view.dd_album.append(ft.dropdown.Option(key=str(a.id), text=a.title))
+
         self._view.dd_album.value = None
         # Azzero il valore preso dalla view per l'album
 
@@ -83,6 +85,3 @@ class Controller:
         for elemento in set:
             self._view.lista_visualizzazione_3.controls.append(ft.Text(str(elemento)))
         self._view.update()
-
-
-
