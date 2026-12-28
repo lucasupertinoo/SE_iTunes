@@ -54,7 +54,6 @@ class DAO:
                     WHERE T1.id = P1.track_id
                     AND T2.id = P2.track_id
                     AND P1.playlist_id = P2.playlist_id
-                    AND T1.id < T2.id
                     AND T1.album_id < T2.album_id"""
         try:
             cursor.execute(query)

@@ -22,10 +22,9 @@ class Controller:
             self._view.show_alert("Inserisci una durata valida")
             return
 
-        if not self._model.build_graph(value):
+        if not self._model.build_graph(value):  # Basta chiamarlo qua il build graph
             self._view.show_alert("Errore di accesso al database")
             return
-        self._model.build_graph(value)
         self._view.lista_visualizzazione_1.controls.clear()
 
         self._view.lista_visualizzazione_1.controls.append(ft.Text(f" Numero di nodi: {self._model.G.number_of_nodes()}"))
@@ -35,9 +34,10 @@ class Controller:
 
         self._view.dd_album.options = []
         for a in self._model.G.nodes:  # Anche .nodes è di networkx
-            self._view.dd_album.append(ft.dropdown.Option(key=str(a.id), text=a.title))
+            self._view.dd_album.options.append(ft.dropdown.Option(key=str(a.id), text=a.title))
 
         self._view.dd_album.value = None
+        self._selected_album = None
         # Azzero il valore preso dalla view per l'album
 
         self._view.update()
